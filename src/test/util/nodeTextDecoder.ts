@@ -109,7 +109,9 @@ function unicodeEncodingInput(encoding: string): Uint8Array {
         return utf16le;
     }
     for (let index = 0; index < utf16le.length; index += 2) {
-        [ utf16le[index], utf16le[index + 1] ] = [ utf16le[index + 1], utf16le[index] ];
+        const tmp = utf16le[index + 1];
+        utf16le[index + 1] = utf16le[index]
+        utf16le[index] = tmp;
     }
     return utf16le;
 }
